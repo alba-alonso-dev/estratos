@@ -4,6 +4,7 @@ import type { Dictionary } from 'pliego'
 export const en: Dictionary = {
   _: {
     title: 'Strata',
+    subtitle: 'A book you read downwards',
     text: 'You are standing on 4,540 million years. Open the book upwards: every leaf is a deeper, older layer of rock.',
     canvas: 'A cardboard book hinged at the top; its edge is a geological cross-section',
     loading: 'Digging…',

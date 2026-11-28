@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Book, Spread, useT } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
+import { CoverTitle } from './fx/CoverTitle'
 import { PrintedTitle } from './fx/PrintedTitle'
 import { Antropoceno } from './scenes/Antropoceno'
 import { Arcaico } from './scenes/Arcaico'
@@ -57,6 +58,23 @@ function Rotulo({ id }: { id: string }) {
   return <PrintedTitle text={t('name', id)} side="left" edge={-0.9} width={1.1} color={INK[id]!} />
 }
 
+/** La tapa: el título rotulado y, debajo, el testigo de roca. */
+function Portada() {
+  const t = useT()
+  return (
+    <>
+      <CoverTitle
+        title={t('title', '_')}
+        subtitle={t('subtitle', '_')}
+        x={0.26}
+        width={1.05}
+        color="#e8d8b8"
+      />
+      <Testigo />
+    </>
+  )
+}
+
 /**
  * Estratos: un libro con la bisagra arriba. Cada hoja que pasas hacia
  * arriba es una capa de roca más abajo y más atrás en el tiempo, y el canto
@@ -65,7 +83,7 @@ function Rotulo({ id }: { id: string }) {
  */
 export function EstratosBook() {
   return (
-    <Book hinge="top" size={[1.4, 0.9]} coverColor="#5b4a3c" cover={<Testigo />}>
+    <Book hinge="top" size={[1.4, 0.9]} coverColor="#2e2620" cover={<Portada />}>
       {STRATA.map((stratum) => (
         <Spread
           key={stratum.id}
