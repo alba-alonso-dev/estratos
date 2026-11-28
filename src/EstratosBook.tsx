@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
 import { Antropoceno } from './scenes/Antropoceno'
+import { Cuaternario } from './scenes/Cuaternario'
 import { KPg } from './scenes/KPg'
 import { Superficie } from './scenes/Superficie'
 import { Testigo } from './scenes/Testigo'
@@ -10,6 +11,7 @@ import { Testigo } from './scenes/Testigo'
 const scenes: Partial<Record<string, ReactNode>> = {
   superficie: <Superficie />,
   antropoceno: <Antropoceno />,
+  cuaternario: <Cuaternario />,
   'k-pg': <KPg />,
 }
 
