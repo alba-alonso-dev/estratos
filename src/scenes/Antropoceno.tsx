@@ -8,6 +8,7 @@ import {
   PullTab,
   tentFold,
 } from 'pliego'
+import { Particles } from '../fx/Particles'
 import ciudad from '../shapes/ciudad.svg?raw'
 import hueso from '../shapes/hueso.svg?raw'
 import lata from '../shapes/lata.svg?raw'
@@ -46,6 +47,17 @@ export function Antropoceno() {
           <Paper src={hueso} width={0.18} anchor="center" rotation={flat} color="#efe6d2" />
         </Linked>
       </PullTab>
+      {/* Microplástico en el aire. */}
+      <Particles
+        motion="drift"
+        count={60}
+        x={[0.05, 0.8]}
+        y={[0.04, 0.3]}
+        z={[-0.65, 0.65]}
+        speed={0.06}
+        size={0.028}
+        color={['#d94f3d', '#3a7bd5', '#f2b45a', '#5bb37a', '#e86aa6']}
+      />
     </>
   )
 }
