@@ -1,0 +1,23 @@
+import { BookArrows, LoadingScreen, PageText, PliegoCanvas } from 'pliego'
+import { EstratosBook } from './EstratosBook'
+
+export function App() {
+  return (
+    <main className="app">
+      <header className="title">
+        <h1>Estratos</h1>
+      </header>
+      <PliegoCanvas
+        className="canvas"
+        // Algo más de frente que un libro normal, para ver el corte de capas.
+        cameraPosition={[0, 1.9, 2.7]}
+        aria-label="Libro Estratos"
+      >
+        <EstratosBook />
+      </PliegoCanvas>
+      <BookArrows className="arrows" />
+      <PageText className="page-text" />
+      <LoadingScreen className="loading" label="Cargando" />
+    </main>
+  )
+}
