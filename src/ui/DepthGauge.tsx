@@ -1,4 +1,5 @@
 import { useBook, useBookStore } from 'pliego'
+import type { CSSProperties } from 'react'
 import { formatRange, gaugeOffset } from '../data/ages'
 import { relativeThickness, STRATA } from '../data/strata'
 
@@ -13,8 +14,12 @@ export function DepthGauge({ className }: { className?: string }) {
   const position = useBookStore((s) => s.position)
   const open = current > 0 ? STRATA[current - 1] : undefined
 
+  // La aguja va por una variable CSS: en vertical (escritorio) es `top`; en
+  // el móvil el corte se tumba y pasa a ser `left`.
+  const style = { '--offset': gaugeOffset(position) } as CSSProperties
+
   return (
-    <nav className={className} aria-label="Corte geológico: salta a una capa">
+    <nav className={className} aria-label="Corte geológico: salta a una capa" style={style}>
       <ol className="gauge-strata">
         {STRATA.map((stratum, i) => (
           <li key={stratum.id} style={{ flexGrow: relativeThickness(stratum) }}>
@@ -29,18 +34,17 @@ export function DepthGauge({ className }: { className?: string }) {
           </li>
         ))}
       </ol>
-      <div className="gauge-needle" style={{ top: `${gaugeOffset(position) * 100}%` }}>
-        <p aria-live="polite">
-          {open ? (
-            <>
-              <strong>{open.name}</strong>
-              <span>{formatRange(open)}</span>
-            </>
-          ) : (
-            <strong>Superficie</strong>
-          )}
-        </p>
-      </div>
+      <div className="gauge-needle" aria-hidden="true" />
+      <p className="gauge-label" aria-live="polite">
+        {open ? (
+          <>
+            <strong>{open.name}</strong>
+            <span>{formatRange(open)}</span>
+          </>
+        ) : (
+          <strong>Superficie</strong>
+        )}
+      </p>
     </nav>
   )
 }
