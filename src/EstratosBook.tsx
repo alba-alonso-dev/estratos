@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
 import { Antropoceno } from './scenes/Antropoceno'
+import { Arcaico } from './scenes/Arcaico'
 import { Cambrico } from './scenes/Cambrico'
 import { Carbonifero } from './scenes/Carbonifero'
 import { Cuaternario } from './scenes/Cuaternario'
@@ -25,6 +26,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
   carbonifero: <Carbonifero />,
   devonico: <Devonico />,
   cambrico: <Cambrico />,
+  arcaico: <Arcaico />,
 }
 
 /**

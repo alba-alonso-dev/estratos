@@ -1,5 +1,5 @@
 import { OnPage, Paper, PrintedLayer, PullTab, VFold } from 'pliego'
-import { MarQueSeApaga } from '../fx/MarQueSeApaga'
+import { CambioDeColor } from '../fx/CambioDeColor'
 import cielo from '../printed/cielo-ceniza.svg?url'
 import costa from '../printed/costa.svg?url'
 import concha from '../shapes/concha.svg?raw'
@@ -30,7 +30,8 @@ export function Permico() {
       <VFold at={-0.15} glueAngle={35} pieceAngle={65} base={0.14} height={0.18} color="#5e3a2c" />
       <VFold at={-0.5} glueAngle={40} pieceAngle={70} base={0.1} height={0.13} color="#4a2c24" />
       <PullTab side="right" at={-0.62} label="Pasar el tiempo: miles de años de volcanes">
-        <MarQueSeApaga x={0.55} at={0} width={1.2} depth={0.5} />
+        {/* El mar se apaga: de vivo a pardo. */}
+        <CambioDeColor x={0.55} at={0} width={1.2} depth={0.5} from="#3f8f9a" to="#5b4a3a" />
       </PullTab>
       <OnPage side="right" lift={0.006}>
         {SHELLS.map(([x, at, turn]) => (
