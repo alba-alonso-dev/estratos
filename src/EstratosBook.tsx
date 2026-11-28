@@ -1,13 +1,23 @@
 import { Book, Spread } from 'pliego'
+import { leafThickness, STRATA } from './data/strata'
 
 /**
  * Estratos: un libro con la bisagra arriba. Cada hoja que pasas hacia
- * arriba es una capa de roca más abajo y más atrás en el tiempo.
+ * arriba es una capa de roca más abajo y más atrás en el tiempo, y el canto
+ * del libro es el corte geológico: una franja por hoja, con su color y un
+ * grosor que crece con lo que dura la capa.
  */
 export function EstratosBook() {
   return (
     <Book hinge="top" size={[1.4, 0.9]} coverColor="#5b4a3c">
-      <Spread id="superficie" thickness={0.03} edgeColor="#6f8f3a" />
+      {STRATA.map((stratum) => (
+        <Spread
+          key={stratum.id}
+          id={stratum.id}
+          thickness={leafThickness(stratum)}
+          edgeColor={stratum.color}
+        />
+      ))}
     </Book>
   )
 }
