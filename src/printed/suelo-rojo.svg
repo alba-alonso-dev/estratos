@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
-  <rect width="1400" height="900" fill="#b0603f" />
-  <rect width="1400" height="220" fill="#6f8a3c" />
-  <path d="M0 220 C250 250 500 200 800 240 C1050 270 1250 220 1400 240 V220 H0 Z" fill="#6f8a3c" />
-  <g fill="#9a4f33" opacity="0.6">
-    <rect y="420" width="1400" height="14" />
-    <rect y="640" width="1400" height="10" />
-  </g>
-</svg>
