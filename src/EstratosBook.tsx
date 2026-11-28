@@ -16,6 +16,7 @@ export function EstratosBook() {
           id={stratum.id}
           thickness={leafThickness(stratum)}
           edgeColor={stratum.color}
+          pageColor={stratum.color}
         />
       ))}
     </Book>
