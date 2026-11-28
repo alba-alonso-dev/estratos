@@ -8,6 +8,7 @@ import type { Dictionary } from 'pliego'
 export const es: Dictionary = {
   _: {
     title: 'Estratos',
+    subtitle: 'Un libro que se lee hacia abajo',
     text: 'Estás de pie sobre 4.540 millones de años. Abre el libro hacia arriba: cada hoja es una capa de roca más honda y más antigua.',
     canvas: 'Un libro de cartulina con la bisagra arriba; su canto es un corte geológico',
     loading: 'Excavando…',
@@ -28,7 +29,7 @@ export const es: Dictionary = {
     climb: '↑ Subir a la superficie',
   },
   superficie: {
-    name: 'Suelo actual',
+    name: 'Superficie',
     title: 'Superficie',
     text: 'Estás de pie sobre la hierba. Debajo hay raíces, tuberías y, más abajo, toda la historia de la Tierra apilada en capas: la más honda tiene 4.540 millones de años.',
   },

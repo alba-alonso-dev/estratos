@@ -48,7 +48,7 @@ export function Testigo() {
   return (
     // Tumbado sobre la tapa: el testigo va de lado a lado y su «arriba» mira al lomo.
     <group
-      position={[0.45, 0.002, 0]}
+      position={[0.58, 0.002, 0]}
       rotation={[-Math.PI / 2, 0, Math.PI / 2]}
       onPointerEnter={play}
     >

@@ -4,8 +4,8 @@ export interface CameraPose {
   target: [number, number, number]
 }
 
-/** Dónde mira la cámara normalmente (algo de frente, para ver el corte). */
-export const HOME: CameraPose = { position: [0, 1.9, 2.7], target: [0, 0, 0.1] }
+/** Dónde mira la cámara normalmente: cerca y bastante desde arriba, pero viendo el canto. */
+export const HOME: CameraPose = { position: [0, 2.35, 2.05], target: [0, 0, 0.12] }
 
 /** El canto de delante del libro cerrado, con la bisagra arriba. */
 const EDGE_Z = 0.45

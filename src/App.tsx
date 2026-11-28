@@ -55,6 +55,11 @@ export function App() {
         cameraPosition={camera.position}
         target={camera.target}
         aria-label={t('canvas', '_')}
+        // Una excavación de noche: mesa oscura, luz cálida y rasante, viñeta.
+        background="#15110e"
+        table={{ light: '#3a2f26', dark: '#221a14', planks: 7 }}
+        lights={{ position: [0.9, 3.4, 1.6], intensity: 2.5, color: '#ffe4bd', contactShadow: 0.6 }}
+        effects={{ vignette: 0.75 }}
       >
         <EstratosBook />
       </PliegoCanvas>

@@ -1,8 +1,27 @@
-import { PrintedLayer, useT, VFold } from 'pliego'
+import { OnPanel, PrintedLayer, useT, VFold } from 'pliego'
+import { volcan } from '../art/permico'
+import { cieloHadeico, magmaHadeico } from '../art/precambrico'
+import { Recorte } from '../art/Recorte'
 import { DiscoDePolvo } from '../fx/DiscoDePolvo'
 import { Particles } from '../fx/Particles'
-import estrellas from '../printed/estrellas.svg?url'
-import magma from '../printed/magma.svg?url'
+
+/** Roca fundida recortada en los dos paneles de una uve. */
+function Fuego({ base, height }: { base: number; height: number }) {
+  const laminas = [
+    { src: volcan.cono, color: '#4a2a20' },
+    { src: volcan.coladas, color: '#ff7a2a' },
+    { src: volcan.crater, color: '#ffd080' },
+  ]
+  return (
+    <>
+      {(['left', 'right'] as const).map((side) => (
+        <OnPanel key={side} side={side}>
+          <Recorte position={[base * 0.5, 0, 0.003]} height={height} laminas={laminas} />
+        </OnPanel>
+      ))}
+    </>
+  )
+}
 
 /**
  * Hadeico, hace 4.540 millones de años: el origen. Roca fundida, un cielo
@@ -13,10 +32,14 @@ export function Hadeico() {
   const t = useT()
   return (
     <>
-      <PrintedLayer src={estrellas} side="left" />
-      <PrintedLayer src={magma} side="right" />
-      <VFold at={0.35} glueAngle={40} pieceAngle={70} base={0.14} height={0.16} color="#2a1a16" />
-      <VFold at={-0.05} glueAngle={35} pieceAngle={75} base={0.1} height={0.12} color="#4a2a1e" />
+      <PrintedLayer src={cieloHadeico} side="left" parallax={0.012} />
+      <PrintedLayer src={magmaHadeico} side="right" />
+      <VFold at={0.32} glueAngle={14} pieceAngle={80} base={0.26} height={0.22} color="#4a2a20">
+        <Fuego base={0.26} height={0.3} />
+      </VFold>
+      <VFold at={-0.12} glueAngle={14} pieceAngle={78} base={0.2} height={0.17} color="#4a2a20">
+        <Fuego base={0.2} height={0.23} />
+      </VFold>
       <DiscoDePolvo x={0.5} at={-0.4} radius={0.2} label={t('wheel', 'hadeico')} />
       {/* Polvo girando sobre el disco. */}
       <Particles

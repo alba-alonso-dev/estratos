@@ -45,7 +45,7 @@ export function Termometro({
   useEffect(() => () => wedges.forEach((w) => w.geometry.dispose()), [wedges])
 
   return (
-    <Volvelle side="right" x={x} at={at} radius={radius} label={label} cover="#efe3c8" turns={0.5}>
+    <Volvelle side="right" x={x} at={at} radius={radius} label={label} cover="#e2cf96" turns={0.5}>
       {wedges.map((w) => (
         <mesh key={w.key} geometry={w.geometry} rotation={[-Math.PI / 2, 0, 0]}>
           <meshStandardMaterial color={w.color} roughness={0.9} side={DoubleSide} />
