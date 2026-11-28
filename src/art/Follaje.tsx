@@ -16,6 +16,7 @@ export function Follaje({
   fondo,
   hojas,
   side = 'right',
+  formas = follaje,
 }: {
   /** Ancho del panel, a lo largo del lomo. */
   width: number
@@ -24,6 +25,8 @@ export function Follaje({
   fondo: string
   hojas: string
   side?: 'left' | 'right'
+  /** Las dos láminas de cada mata (por defecto, follaje de selva). */
+  formas?: { fondo: string; hojas: string }
 }) {
   // Cada mata mide unas 1,8 veces su alto de ancho; se solapan un poco.
   const each = height * 1.75
@@ -39,8 +42,8 @@ export function Follaje({
           position={[0, -width / 2 + each / 2 + i * step, 0.004 + (i % 2) * 0.003]}
           height={height * (i % 2 ? 1.08 : 0.94)}
           laminas={[
-            { src: follaje.fondo, color: fondo },
-            { src: follaje.hojas, color: hojas },
+            { src: formas.fondo, color: fondo },
+            { src: formas.hojas, color: hojas },
           ]}
         />
       ))}
