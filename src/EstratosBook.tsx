@@ -4,6 +4,7 @@ import { leafThickness, STRATA } from './data/strata'
 import { Antropoceno } from './scenes/Antropoceno'
 import { Carbonifero } from './scenes/Carbonifero'
 import { Cuaternario } from './scenes/Cuaternario'
+import { Devonico } from './scenes/Devonico'
 import { Jurasico } from './scenes/Jurasico'
 import { KPg } from './scenes/KPg'
 import { Paleogeno } from './scenes/Paleogeno'
@@ -21,6 +22,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
   jurasico: <Jurasico />,
   permico: <Permico />,
   carbonifero: <Carbonifero />,
+  devonico: <Devonico />,
 }
 
 /**
