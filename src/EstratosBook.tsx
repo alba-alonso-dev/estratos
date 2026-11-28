@@ -6,6 +6,7 @@ import { Cuaternario } from './scenes/Cuaternario'
 import { Jurasico } from './scenes/Jurasico'
 import { KPg } from './scenes/KPg'
 import { Paleogeno } from './scenes/Paleogeno'
+import { Permico } from './scenes/Permico'
 import { Superficie } from './scenes/Superficie'
 import { Testigo } from './scenes/Testigo'
 
@@ -17,6 +18,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
   paleogeno: <Paleogeno />,
   'k-pg': <KPg />,
   jurasico: <Jurasico />,
+  permico: <Permico />,
 }
 
 /**
