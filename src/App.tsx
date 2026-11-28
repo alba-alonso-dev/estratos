@@ -20,6 +20,9 @@ import { HOME, TOUR_DURATION, tourPose } from './ui/tour'
 
 const dictionaries = { es, en }
 
+/** `?foto`: solo el libro, sin interfaz (para capturas como la imagen para compartir). */
+const photo = new URLSearchParams(window.location.search).has('foto')
+
 export function App() {
   const t = useT()
   const [camera, setCamera] = useState(HOME)
@@ -41,7 +44,7 @@ export function App() {
   }, [])
 
   return (
-    <main className="app">
+    <main className={photo ? 'app foto' : 'app'}>
       <Languages dictionaries={dictionaries} fallback="es" />
       <header className="title">
         <h1>{t('title', '_')}</h1>
