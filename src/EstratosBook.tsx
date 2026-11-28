@@ -40,7 +40,7 @@ const INK: Record<string, string> = {
   paleogeno: '#b8642acc',
   'k-pg': '#a0642ecc',
   jurasico: '#9a4a2ecc',
-  permico: '#4a2c24cc',
+  permico: '#f2c8a0b0',
   carbonifero: '#2f4a2acc',
   devonico: '#3f6f7ccc',
   cambrico: '#e8f0e0b0',

@@ -41,6 +41,7 @@ export function Arcaico() {
             from="#5d7d6a"
             to={i % 2 ? '#8a8580' : '#7a2a22'}
             lift={0.0015}
+            edge="rect"
           />
         ))}
       </PullTab>

@@ -1,19 +1,8 @@
-import {
-  Bob,
-  Paper,
-  ParallelFold,
-  PopUp,
-  PrintedLayer,
-  PullTab,
-  tentFold,
-  useT,
-  Valley,
-} from 'pliego'
+import { Bob, ParallelFold, PopUp, PrintedLayer, PullTab, tentFold, useT, Valley } from 'pliego'
+import { Follaje } from '../art/Follaje'
+import { carbonCarbonifero, cieloCarbonifero, libelula, licofita } from '../art/paleozoico'
+import { Recorte } from '../art/Recorte'
 import { Aplastar, type Arbol } from '../fx/Aplastar'
-import cielo from '../printed/pantano.svg?url'
-import turba from '../printed/turba.svg?url'
-import libelula from '../shapes/libelula.svg?raw'
-import licofita from '../shapes/licofita.svg?raw'
 
 const ARBOLES: Arbol[] = [
   { x: 0.42, at: 0.4, height: 0.34, color: '#3f6a34' },
@@ -32,16 +21,26 @@ export function Carbonifero() {
   const t = useT()
   return (
     <>
-      <PrintedLayer src={cielo} side="left" />
-      <PrintedLayer src={turba} side="right" />
-      <ParallelFold {...tentFold(0.12, 0.22)} at={0.1} width={1} color="#2f5a2c">
+      <PrintedLayer src={cieloCarbonifero} side="left" parallax={0.01} />
+      <PrintedLayer src={carbonCarbonifero} side="right" />
+      <ParallelFold {...tentFold(0.12, 0.22)} at={0.1} width={1} color="#2f4a2c">
+        <Follaje width={1} height={0.26} fondo="#2f4a2c" hojas="#5a7a44" />
         <Valley side="right">
-          <ParallelFold {...tentFold(0.05, 0.1)} width={0.6} color="#4a7a3a" />
+          <ParallelFold {...tentFold(0.05, 0.1)} width={0.6} color="#3f5f34">
+            <Follaje width={0.6} height={0.13} fondo="#3f5f34" hojas="#7a9a54" />
+          </ParallelFold>
         </Valley>
       </ParallelFold>
       <PopUp x={-0.2} at={-0.2}>
         <Bob amplitude={0.02} period={2.4}>
-          <Paper src={libelula} width={0.2} position={[0, 0.35, 0]} color="#3a5a6a" />
+          <Recorte
+            width={0.24}
+            position={[0, 0.35, 0]}
+            laminas={[
+              { src: libelula.alas, color: '#b9d4d8' },
+              { src: libelula.cuerpo, color: '#2f4a5a' },
+            ]}
+          />
         </Bob>
       </PopUp>
       <PullTab side="right" at={-0.62} label={t('tab', 'carbonifero')}>
