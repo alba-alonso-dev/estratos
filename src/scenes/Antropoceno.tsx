@@ -1,6 +1,7 @@
 import {
   FloatingLayer,
   Linked,
+  OnPanel,
   Paper,
   ParallelFold,
   PopUp,
@@ -9,18 +10,26 @@ import {
   tentFold,
   useT,
 } from 'pliego'
+import { chimenea, cieloAntropoceno, edificio, sueloAntropoceno } from '../art/antropoceno'
+import { Recorte } from '../art/Recorte'
 import { Particles } from '../fx/Particles'
-import ciudad from '../shapes/ciudad.svg?raw'
 import hueso from '../shapes/hueso.svg?raw'
 import lata from '../shapes/lata.svg?raw'
-import humo from '../printed/humo.svg?url'
-import plastiglomerado from '../printed/plastiglomerado.svg?url'
 
 /**
  * Piezas tumbadas sobre el papel (los movibles son planos, como en un
  * libro) y giradas para leerse de frente con la bisagra arriba.
  */
 const flat = [-Math.PI / 2, 0, Math.PI / 2] as const
+
+/** En el panel de una tienda: lo que se pega sube por el panel, de cara al lector. */
+const onPanel = [0, 0, -Math.PI / 2] as const
+
+/** Un edificio con las ventanas encendidas. */
+const bloque = (color: string) => [
+  { src: edificio.bloque, color },
+  { src: edificio.ventanas, color: '#f2c27a' },
+]
 
 /**
  * Antropoceno, desde ~1950. Una losa de ciudad flota sobre la capa que
@@ -32,14 +41,43 @@ export function Antropoceno() {
   const t = useT()
   return (
     <>
-      <PrintedLayer src={humo} side="left" />
-      <PrintedLayer src={plastiglomerado} side="right" parallax={0.01} />
-      <PopUp x={-0.17} at={0}>
-        <Paper src={ciudad} width={1.1} color="#6e6964" />
+      <PrintedLayer src={cieloAntropoceno} side="left" parallax={0.01} />
+      <PrintedLayer src={sueloAntropoceno} side="right" parallax={0.01} />
+      {/* Una chimenea detrás de la ciudad. */}
+      <PopUp x={-0.24} at={0.42}>
+        <Recorte height={0.36} laminas={[{ src: chimenea, color: '#4a4541' }]} />
       </PopUp>
-      <FloatingLayer distance={0.15} height={0.07} width={1.2} color="#a39d96">
-        <ParallelFold {...tentFold(0.04, 0.1)} at={-0.3} width={0.3} color="#c9c2b8" />
-        <ParallelFold {...tentFold(0.03, 0.07)} at={0.25} width={0.22} color="#b8b0a6" />
+      <FloatingLayer distance={0.15} height={0.07} width={1.25} color="#8f8a84">
+        <ParallelFold {...tentFold(0.04, 0.1)} at={-0.32} width={0.34} color="#a39d96">
+          <OnPanel side="right">
+            <Recorte
+              rotation={onPanel}
+              position={[0.005, 0, 0.004]}
+              height={0.24}
+              laminas={bloque('#5d5752')}
+            />
+          </OnPanel>
+        </ParallelFold>
+        <ParallelFold {...tentFold(0.05, 0.12)} at={0.05} width={0.3} color="#b0a9a1">
+          <OnPanel side="right">
+            <Recorte
+              rotation={onPanel}
+              position={[0.005, 0, 0.004]}
+              height={0.3}
+              laminas={bloque('#6e6964')}
+            />
+          </OnPanel>
+        </ParallelFold>
+        <ParallelFold {...tentFold(0.03, 0.07)} at={0.36} width={0.26} color="#a39d96">
+          <OnPanel side="right">
+            <Recorte
+              rotation={onPanel}
+              position={[0.005, 0, 0.004]}
+              height={0.18}
+              laminas={bloque('#4f4a46')}
+            />
+          </OnPanel>
+        </ParallelFold>
       </FloatingLayer>
       <PullTab side="right" at={-0.55} label={t('tab', 'antropoceno')}>
         <Linked from={[0.1, 0.001, 0.25]} to={[0.5, 0.001, 0.25]}>
