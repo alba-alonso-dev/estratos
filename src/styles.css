@@ -586,3 +586,8 @@ body,
     clip-path: inset(50%);
   }
 }
+
+/* Modo foto (?foto): solo el libro. */
+.foto > :not(.canvas) {
+  display: none;
+}
