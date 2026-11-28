@@ -3,6 +3,7 @@ import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
 import { Antropoceno } from './scenes/Antropoceno'
 import { Cuaternario } from './scenes/Cuaternario'
+import { Jurasico } from './scenes/Jurasico'
 import { KPg } from './scenes/KPg'
 import { Paleogeno } from './scenes/Paleogeno'
 import { Superficie } from './scenes/Superficie'
@@ -15,6 +16,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
   cuaternario: <Cuaternario />,
   paleogeno: <Paleogeno />,
   'k-pg': <KPg />,
+  jurasico: <Jurasico />,
 }
 
 /**
