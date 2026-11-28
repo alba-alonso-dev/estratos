@@ -7,6 +7,7 @@ import {
   PrintedLayer,
   PullTab,
   tentFold,
+  useT,
 } from 'pliego'
 import { Particles } from '../fx/Particles'
 import ciudad from '../shapes/ciudad.svg?raw'
@@ -28,6 +29,7 @@ const flat = [-Math.PI / 2, 0, Math.PI / 2] as const
  * época: una lata y un hueso de pollo.
  */
 export function Antropoceno() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={humo} side="left" />
@@ -39,7 +41,7 @@ export function Antropoceno() {
         <ParallelFold {...tentFold(0.04, 0.1)} at={-0.3} width={0.3} color="#c9c2b8" />
         <ParallelFold {...tentFold(0.03, 0.07)} at={0.25} width={0.22} color="#b8b0a6" />
       </FloatingLayer>
-      <PullTab side="right" at={-0.55} label="Excavar: sacar los fósiles de nuestra época">
+      <PullTab side="right" at={-0.55} label={t('tab', 'antropoceno')}>
         <Linked from={[0.1, 0.001, 0.25]} to={[0.5, 0.001, 0.25]}>
           <Paper src={lata} height={0.12} anchor="center" rotation={flat} color="#c0392b" />
         </Linked>

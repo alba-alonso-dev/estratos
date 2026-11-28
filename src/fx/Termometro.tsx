@@ -17,7 +17,18 @@ const WINDOW = (3 * Math.PI) / 2
  * Rueda termómetro: al girarla, por la ventana de la tapa pasan colores
  * cada vez más cálidos, de una Tierra fría a una de 5–8 °C más.
  */
-export function Termometro({ x, at, radius }: { x: number; at: number; radius: number }) {
+export function Termometro({
+  x,
+  at,
+  radius,
+  label,
+}: {
+  x: number
+  at: number
+  radius: number
+  /** Texto accesible: qué pasa al girarla. */
+  label: string
+}) {
   const wedges = useMemo(() => {
     const step = (2 * Math.PI) / WEDGES
     return Array.from({ length: WEDGES }, (_, k) => {
@@ -34,15 +45,7 @@ export function Termometro({ x, at, radius }: { x: number; at: number; radius: n
   useEffect(() => () => wedges.forEach((w) => w.geometry.dispose()), [wedges])
 
   return (
-    <Volvelle
-      side="right"
-      x={x}
-      at={at}
-      radius={radius}
-      label="Subir la temperatura"
-      cover="#efe3c8"
-      turns={0.5}
-    >
+    <Volvelle side="right" x={x} at={at} radius={radius} label={label} cover="#efe3c8" turns={0.5}>
       {wedges.map((w) => (
         <mesh key={w.key} geometry={w.geometry} rotation={[-Math.PI / 2, 0, 0]}>
           <meshStandardMaterial color={w.color} roughness={0.9} side={DoubleSide} />

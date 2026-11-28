@@ -1,4 +1,4 @@
-import { Flap, OnPage, Paper, PopUp, PrintedLayer, VFold } from 'pliego'
+import { Flap, OnPage, Paper, PopUp, PrintedLayer, useT, VFold } from 'pliego'
 import { Particles } from '../fx/Particles'
 import cielo from '../printed/cielo-hielo.svg?url'
 import tundra from '../printed/tundra.svg?url'
@@ -18,6 +18,7 @@ const CAVE = { x: 0.6, at: -0.42 }
  * la entrada aparece una mano en ocre. Somos recién llegados.
  */
 export function Cuaternario() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={cielo} side="left" />
@@ -46,7 +47,7 @@ export function Cuaternario() {
         at={CAVE.at}
         width={0.24}
         height={0.22}
-        label="Entrar en la cueva"
+        label={t('flap', 'cuaternario')}
         color="#8c8478"
       >
         <Paper

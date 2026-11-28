@@ -1,4 +1,14 @@
-import { Bob, Paper, ParallelFold, PopUp, PrintedLayer, PullTab, tentFold, Valley } from 'pliego'
+import {
+  Bob,
+  Paper,
+  ParallelFold,
+  PopUp,
+  PrintedLayer,
+  PullTab,
+  tentFold,
+  useT,
+  Valley,
+} from 'pliego'
 import { Aplastar, type Arbol } from '../fx/Aplastar'
 import cielo from '../printed/pantano.svg?url'
 import turba from '../printed/turba.svg?url'
@@ -19,6 +29,7 @@ const ARBOLES: Arbol[] = [
  * quemamos hoy. Tardó 60 millones de años en guardarse.
  */
 export function Carbonifero() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={cielo} side="left" />
@@ -33,7 +44,7 @@ export function Carbonifero() {
           <Paper src={libelula} width={0.2} position={[0, 0.35, 0]} color="#3a5a6a" />
         </Bob>
       </PopUp>
-      <PullTab side="right" at={-0.62} label="Aplastar el bosque durante millones de años">
+      <PullTab side="right" at={-0.62} label={t('tab', 'carbonifero')}>
         <Aplastar src={licofita} arboles={ARBOLES} coal={{ x: 0.33, width: 1.1, depth: 0.36 }} />
       </PullTab>
     </>

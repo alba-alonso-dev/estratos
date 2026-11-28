@@ -20,14 +20,25 @@ const ROCKS = Array.from({ length: 18 }, (_, i) => {
  * Rueda con el disco de polvo: al girarla, los trozos de roca dan vueltas
  * alrededor del planeta que se está formando.
  */
-export function DiscoDePolvo({ x, at, radius }: { x: number; at: number; radius: number }) {
+export function DiscoDePolvo({
+  x,
+  at,
+  radius,
+  label,
+}: {
+  x: number
+  at: number
+  radius: number
+  /** Texto accesible: qué pasa al girarla. */
+  label: string
+}) {
   return (
     <Volvelle
       side="right"
       x={x}
       at={at}
       radius={radius}
-      label="Girar el disco de polvo"
+      label={label}
       color="#2a1a22"
       cover={false}
       turns={1.5}

@@ -8,6 +8,7 @@ import {
   PrintedLayer,
   Sway,
   tentFold,
+  useT,
   Valley,
 } from 'pliego'
 import lecho from '../printed/lecho-cambrico.svg?url'
@@ -36,6 +37,7 @@ const TRILOBITES: [number, number, number][] = [
  * al levantarla aparece como era de verdad.
  */
 export function Cambrico() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={mar} side="left" />
@@ -86,7 +88,7 @@ export function Cambrico() {
         at={HALLUCIGENIA.at}
         width={0.22}
         height={0.3}
-        label="Dar la vuelta a Hallucigenia"
+        label={t('flap', 'cambrico')}
         color="#e8dcc2"
       >
         <Paper

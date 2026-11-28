@@ -7,6 +7,7 @@ import {
   PrintedLayer,
   PullTab,
   tentFold,
+  useT,
   Valley,
 } from 'pliego'
 import cielo from '../printed/cielo-jurasico.svg?url'
@@ -30,6 +31,7 @@ const PANGEA = { x: 0.55, at: -0.3 }
  * continentes de Pangea: nada es fijo.
  */
 export function Jurasico() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={cielo} side="left" />
@@ -56,7 +58,7 @@ export function Jurasico() {
         lineWidth={0.007}
         reveal
       />
-      <PullTab side="right" at={-0.62} label="Separar los continentes">
+      <PullTab side="right" at={-0.62} label={t('tab', 'jurasico')}>
         <Linked
           from={[PANGEA.x - 0.03, 0.001, PANGEA.at + 0.04]}
           to={[PANGEA.x - 0.1, 0.001, PANGEA.at + 0.14]}

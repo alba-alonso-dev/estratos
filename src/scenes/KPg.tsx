@@ -1,4 +1,4 @@
-import { Linked, Paper, ParallelFold, PopUp, PrintedLayer, PullTab, tentFold } from 'pliego'
+import { Linked, Paper, ParallelFold, PopUp, PrintedLayer, PullTab, tentFold, useT } from 'pliego'
 import { Impact } from '../fx/Impact'
 import asteroide from '../shapes/asteroide.svg?raw'
 import sauropodo from '../shapes/sauropodo.svg?raw'
@@ -15,6 +15,7 @@ const IMPACT: [number, number, number] = [-0.32, 0.002, -0.35]
  * en tienda) los separa del fondo. Al tirar de la lengüeta cae el asteroide.
  */
 export function KPg() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={cielo} side="left" />
@@ -26,7 +27,7 @@ export function KPg() {
       <PopUp x={0.34} at={-0.3} angle={88}>
         <Paper src={trex} width={0.22} color="#8a5a3a" />
       </PopUp>
-      <PullTab side="right" at={-0.55} label="Dejar caer el asteroide">
+      <PullTab side="right" at={-0.55} label={t('tab', 'k-pg')}>
         <Linked from={[-0.75, 0.6, 0.2]} to={[IMPACT[0], 0.02, IMPACT[2]]}>
           {/* De cara al lector, como las piezas pop-up con la bisagra arriba. */}
           <Paper

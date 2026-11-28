@@ -1,4 +1,4 @@
-import { OnPage, Paper, PrintedLayer, PullTab, VFold } from 'pliego'
+import { OnPage, Paper, PrintedLayer, PullTab, useT, VFold } from 'pliego'
 import { CambioDeColor } from '../fx/CambioDeColor'
 import { Particles } from '../fx/Particles'
 import cielo from '../printed/cielo-ceniza.svg?url'
@@ -23,6 +23,7 @@ const SHELLS: [number, number, number][] = [
  * El paralelo con hoy se cuenta solo.
  */
 export function Permico() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={cielo} side="left" />
@@ -30,7 +31,7 @@ export function Permico() {
       <VFold at={0.3} glueAngle={40} pieceAngle={70} base={0.18} height={0.22} color="#4a2c24" />
       <VFold at={-0.15} glueAngle={35} pieceAngle={65} base={0.14} height={0.18} color="#5e3a2c" />
       <VFold at={-0.5} glueAngle={40} pieceAngle={70} base={0.1} height={0.13} color="#4a2c24" />
-      <PullTab side="right" at={-0.62} label="Pasar el tiempo: miles de años de volcanes">
+      <PullTab side="right" at={-0.62} label={t('tab', 'permico')}>
         {/* El mar se apaga: de vivo a pardo. */}
         <CambioDeColor x={0.55} at={0} width={1.2} depth={0.5} from="#3f8f9a" to="#5b4a3a" />
       </PullTab>

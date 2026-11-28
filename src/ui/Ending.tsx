@@ -1,4 +1,4 @@
-import { useBook } from 'pliego'
+import { useBook, useT, useTexts } from 'pliego'
 
 /**
  * Contratapa (versión sencilla): al llegar al origen de la Tierra aparece el
@@ -9,18 +9,17 @@ import { useBook } from 'pliego'
  */
 export function Ending({ className, onClimb }: { className?: string; onClimb?: () => void }) {
   const { current, count, goTo } = useBook()
+  const t = useT()
+  const texts = useTexts()
   if (count === 0 || current !== count) return null
   return (
     <section className={className} aria-labelledby="ending-title">
-      <h2 id="ending-title">La próxima capa la escribes tú</h2>
-      <p>
-        Si el canto de este libro fuera a escala, nuestra capa no se vería: toda la historia humana
-        cabe en el grosor de un papel.
-      </p>
+      <h2 id="ending-title">{t('endingTitle', '_')}</h2>
+      <p>{t('endingText', '_')}</p>
       <ul>
-        <li>¿Qué compras y qué tiras?</li>
-        <li>¿A quién votas?</li>
-        <li>¿Con quién te juntas para cambiar algo?</li>
+        {texts('endingQuestions', '_').map((question) => (
+          <li key={question}>{question}</li>
+        ))}
       </ul>
       <button
         type="button"
@@ -29,7 +28,7 @@ export function Ending({ className, onClimb }: { className?: string; onClimb?: (
           onClimb?.()
         }}
       >
-        ↑ Subir a la superficie
+        {t('climb', '_')}
       </button>
     </section>
   )
