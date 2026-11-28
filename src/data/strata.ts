@@ -22,7 +22,7 @@ export interface Stratum {
 const ANTHROPOCENE = (2026 - 1950) / 1e6
 
 export const STRATA: readonly Stratum[] = [
-  { id: 'superficie', name: 'Suelo actual', top: 0, base: 0, color: '#6f8f3a' },
+  { id: 'superficie', name: 'Superficie', top: 0, base: 0, color: '#6f8f3a' },
   { id: 'antropoceno', name: 'Antropoceno', top: 0, base: ANTHROPOCENE, color: '#8a8580' },
   { id: 'cuaternario', name: 'Cuaternario', top: ANTHROPOCENE, base: 2.58, color: '#d9c8a0' },
   { id: 'paleogeno', name: 'Paleógeno–Neógeno', top: 2.58, base: 66, color: '#c99a5b' },

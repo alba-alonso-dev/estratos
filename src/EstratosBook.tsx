@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { Book, Spread } from 'pliego'
+import { Book, Spread, useT } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
+import { PrintedTitle } from './fx/PrintedTitle'
 import { Antropoceno } from './scenes/Antropoceno'
 import { Arcaico } from './scenes/Arcaico'
 import { Cambrico } from './scenes/Cambrico'
@@ -31,6 +32,31 @@ const scenes: Partial<Record<string, ReactNode>> = {
   hadeico: <Hadeico />,
 }
 
+/** Tinta del rótulo de cada capa: que destaque sobre su fondo sin gritar. */
+const INK: Record<string, string> = {
+  superficie: '#3f5a2acc',
+  antropoceno: '#4a4541cc',
+  cuaternario: '#5d7f95cc',
+  paleogeno: '#b8642acc',
+  'k-pg': '#a0642ecc',
+  jurasico: '#9a4a2ecc',
+  permico: '#4a2c24cc',
+  carbonifero: '#2f4a2acc',
+  devonico: '#3f6f7ccc',
+  cambrico: '#e8f0e0b0',
+  arcaico: '#fff0d8b0',
+  hadeico: '#f2b45ab0',
+}
+
+/**
+ * El nombre de la capa rotulado junto al borde de arriba de la página de
+ * arriba (donde las piezas pop-up casi no tapan), en el idioma activo.
+ */
+function Rotulo({ id }: { id: string }) {
+  const t = useT()
+  return <PrintedTitle text={t('name', id)} side="left" edge={-0.9} width={1.1} color={INK[id]!} />
+}
+
 /**
  * Estratos: un libro con la bisagra arriba. Cada hoja que pasas hacia
  * arriba es una capa de roca más abajo y más atrás en el tiempo, y el canto
@@ -48,6 +74,7 @@ export function EstratosBook() {
           edgeColor={stratum.color}
           pageColor={stratum.color}
         >
+          <Rotulo id={stratum.id} />
           {scenes[stratum.id]}
         </Spread>
       ))}

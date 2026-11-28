@@ -24,7 +24,7 @@ export const en: Dictionary = {
     climb: '↑ Back to the surface',
   },
   superficie: {
-    name: 'Today’s ground',
+    name: 'Surface',
     title: 'Surface',
     text: 'You are standing on the grass. Below are roots, pipes and, further down, the whole history of the Earth stacked in layers: the deepest one is 4,540 million years old.',
   },

@@ -28,7 +28,7 @@ export const es: Dictionary = {
     climb: '↑ Subir a la superficie',
   },
   superficie: {
-    name: 'Suelo actual',
+    name: 'Superficie',
     title: 'Superficie',
     text: 'Estás de pie sobre la hierba. Debajo hay raíces, tuberías y, más abajo, toda la historia de la Tierra apilada en capas: la más honda tiene 4.540 millones de años.',
   },
