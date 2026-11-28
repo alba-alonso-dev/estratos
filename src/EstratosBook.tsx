@@ -1,5 +1,6 @@
 import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
+import { Testigo } from './scenes/Testigo'
 
 /**
  * Estratos: un libro con la bisagra arriba. Cada hoja que pasas hacia
@@ -9,7 +10,7 @@ import { leafThickness, STRATA } from './data/strata'
  */
 export function EstratosBook() {
   return (
-    <Book hinge="top" size={[1.4, 0.9]} coverColor="#5b4a3c">
+    <Book hinge="top" size={[1.4, 0.9]} coverColor="#5b4a3c" cover={<Testigo />}>
       {STRATA.map((stratum) => (
         <Spread
           key={stratum.id}
