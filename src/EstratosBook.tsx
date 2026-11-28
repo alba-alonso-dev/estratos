@@ -4,6 +4,7 @@ import { leafThickness, STRATA } from './data/strata'
 import { Antropoceno } from './scenes/Antropoceno'
 import { Cuaternario } from './scenes/Cuaternario'
 import { KPg } from './scenes/KPg'
+import { Paleogeno } from './scenes/Paleogeno'
 import { Superficie } from './scenes/Superficie'
 import { Testigo } from './scenes/Testigo'
 
@@ -12,6 +13,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
   superficie: <Superficie />,
   antropoceno: <Antropoceno />,
   cuaternario: <Cuaternario />,
+  paleogeno: <Paleogeno />,
   'k-pg': <KPg />,
 }
 
