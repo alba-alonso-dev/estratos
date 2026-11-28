@@ -7,6 +7,7 @@ import { Cambrico } from './scenes/Cambrico'
 import { Carbonifero } from './scenes/Carbonifero'
 import { Cuaternario } from './scenes/Cuaternario'
 import { Devonico } from './scenes/Devonico'
+import { Hadeico } from './scenes/Hadeico'
 import { Jurasico } from './scenes/Jurasico'
 import { KPg } from './scenes/KPg'
 import { Paleogeno } from './scenes/Paleogeno'
@@ -27,6 +28,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
   devonico: <Devonico />,
   cambrico: <Cambrico />,
   arcaico: <Arcaico />,
+  hadeico: <Hadeico />,
 }
 
 /**
