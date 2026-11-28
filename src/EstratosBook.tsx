@@ -2,7 +2,16 @@ import type { ReactNode } from 'react'
 import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
 import { Antropoceno } from './scenes/Antropoceno'
+import { Arcaico } from './scenes/Arcaico'
+import { Cambrico } from './scenes/Cambrico'
+import { Carbonifero } from './scenes/Carbonifero'
+import { Cuaternario } from './scenes/Cuaternario'
+import { Devonico } from './scenes/Devonico'
+import { Hadeico } from './scenes/Hadeico'
+import { Jurasico } from './scenes/Jurasico'
 import { KPg } from './scenes/KPg'
+import { Paleogeno } from './scenes/Paleogeno'
+import { Permico } from './scenes/Permico'
 import { Superficie } from './scenes/Superficie'
 import { Testigo } from './scenes/Testigo'
 
@@ -10,7 +19,16 @@ import { Testigo } from './scenes/Testigo'
 const scenes: Partial<Record<string, ReactNode>> = {
   superficie: <Superficie />,
   antropoceno: <Antropoceno />,
+  cuaternario: <Cuaternario />,
+  paleogeno: <Paleogeno />,
   'k-pg': <KPg />,
+  jurasico: <Jurasico />,
+  permico: <Permico />,
+  carbonifero: <Carbonifero />,
+  devonico: <Devonico />,
+  cambrico: <Cambrico />,
+  arcaico: <Arcaico />,
+  hadeico: <Hadeico />,
 }
 
 /**
