@@ -1,6 +1,6 @@
 import { useBook, useBookStore, useT } from 'pliego'
 import type { CSSProperties } from 'react'
-import { formatRange, gaugeOffset } from '../data/ages'
+import { formatRange, gaugeOffset, type Lang } from '../data/ages'
 import { relativeThickness, STRATA, type Stratum } from '../data/strata'
 
 /**
@@ -14,6 +14,7 @@ export function DepthGauge({ className }: { className?: string }) {
   const position = useBookStore((s) => s.position)
   const open = current > 0 ? STRATA[current - 1] : undefined
   const t = useT()
+  const lang: Lang = useBookStore((s) => s.lang) === 'en' ? 'en' : 'es'
   // El nombre de cada franja, en el idioma activo (o el de la tabla, si falta).
   const name = (s: Stratum) => {
     const translated = t('name', s.id)
@@ -33,7 +34,7 @@ export function DepthGauge({ className }: { className?: string }) {
               type="button"
               style={{ background: stratum.color }}
               aria-current={current === i + 1 ? 'page' : undefined}
-              aria-label={`${name(stratum)}, ${formatRange(stratum)}`}
+              aria-label={`${name(stratum)}, ${formatRange(stratum, lang)}`}
               title={name(stratum)}
               onClick={() => goTo(i + 1)}
             />
@@ -45,7 +46,7 @@ export function DepthGauge({ className }: { className?: string }) {
         {open ? (
           <>
             <strong>{name(open)}</strong>
-            <span>{formatRange(open)}</span>
+            <span>{formatRange(open, lang)}</span>
           </>
         ) : (
           <strong>{t('surface', '_')}</strong>

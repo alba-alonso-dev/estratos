@@ -1,5 +1,6 @@
 import {
   BookArrows,
+  LanguageSwitcher,
   Languages,
   LoadingScreen,
   MovableControls,
@@ -11,12 +12,13 @@ import {
 } from 'pliego'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { EstratosBook } from './EstratosBook'
+import { en } from './locales/en'
 import { es } from './locales/es'
 import { DepthGauge } from './ui/DepthGauge'
 import { Ending } from './ui/Ending'
 import { HOME, TOUR_DURATION, tourPose } from './ui/tour'
 
-const dictionaries = { es }
+const dictionaries = { es, en }
 
 export function App() {
   const t = useT()
@@ -42,7 +44,7 @@ export function App() {
     <main className="app">
       <Languages dictionaries={dictionaries} fallback="es" />
       <header className="title">
-        <h1>Estratos</h1>
+        <h1>{t('title', '_')}</h1>
       </header>
       <PliegoCanvas
         className="canvas"
@@ -62,6 +64,7 @@ export function App() {
       />
       <PageText className="page-text" />
       <MovableControls className="movables" label={t('movables', '_')} />
+      <LanguageSwitcher className="languages" />
       <LoadingScreen className="loading" label={t('loading', '_')} />
     </main>
   )

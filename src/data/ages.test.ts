@@ -23,6 +23,22 @@ describe('formatRange', () => {
   })
 })
 
+describe('en inglés', () => {
+  it('dice las edades como se leen', () => {
+    expect(formatAge(0, 'en')).toBe('today')
+    expect(formatAge(0.3, 'en')).toBe('300 thousand years ago')
+    expect(formatAge(2.58, 'en')).toBe('2.58 million years ago')
+    expect(formatAge(4540, 'en')).toBe('4,540 million years ago')
+  })
+
+  it('y los intervalos', () => {
+    expect(formatRange(byId('antropoceno'), 'en')).toBe('since 1950')
+    expect(formatRange(byId('k-pg'), 'en')).toBe(
+      'from 143 million years ago to 66 million years ago',
+    )
+  })
+})
+
 describe('gaugeOffset', () => {
   it('cerrado, la aguja está en la superficie', () => {
     expect(gaugeOffset(0)).toBe(0)
