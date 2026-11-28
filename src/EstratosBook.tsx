@@ -1,5 +1,17 @@
+import type { ReactNode } from 'react'
 import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
+import { Antropoceno } from './scenes/Antropoceno'
+import { KPg } from './scenes/KPg'
+import { Superficie } from './scenes/Superficie'
+import { Testigo } from './scenes/Testigo'
+
+/** La escena de cada capa (las que aún no tienen, solo su papel). */
+const scenes: Partial<Record<string, ReactNode>> = {
+  superficie: <Superficie />,
+  antropoceno: <Antropoceno />,
+  'k-pg': <KPg />,
+}
 
 /**
  * Estratos: un libro con la bisagra arriba. Cada hoja que pasas hacia
@@ -9,14 +21,17 @@ import { leafThickness, STRATA } from './data/strata'
  */
 export function EstratosBook() {
   return (
-    <Book hinge="top" size={[1.4, 0.9]} coverColor="#5b4a3c">
+    <Book hinge="top" size={[1.4, 0.9]} coverColor="#5b4a3c" cover={<Testigo />}>
       {STRATA.map((stratum) => (
         <Spread
           key={stratum.id}
           id={stratum.id}
           thickness={leafThickness(stratum)}
           edgeColor={stratum.color}
-        />
+          pageColor={stratum.color}
+        >
+          {scenes[stratum.id]}
+        </Spread>
       ))}
     </Book>
   )
