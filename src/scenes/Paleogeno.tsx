@@ -1,4 +1,4 @@
-import { OnPage, Paper, ParallelFold, PopUp, PrintedLayer, Sway, tentFold } from 'pliego'
+import { OnPage, Paper, ParallelFold, PopUp, PrintedLayer, Sway, tentFold, useT } from 'pliego'
 import { Termometro } from '../fx/Termometro'
 import cielo from '../printed/artico-calido.svg?url'
 import suelo from '../printed/selva-suelo.svg?url'
@@ -15,6 +15,7 @@ const flat = [-Math.PI / 2, 0, Math.PI / 2] as const
  * termómetro sube la temperatura.
  */
 export function Paleogeno() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={cielo} side="left" />
@@ -43,7 +44,7 @@ export function Paleogeno() {
           />
         </group>
       </OnPage>
-      <Termometro x={0.58} at={-0.42} radius={0.15} />
+      <Termometro x={0.58} at={-0.42} radius={0.15} label={t('wheel', 'paleogeno')} />
     </>
   )
 }

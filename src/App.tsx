@@ -1,19 +1,27 @@
 import {
   BookArrows,
+  LanguageSwitcher,
+  Languages,
   LoadingScreen,
   MovableControls,
   PageText,
   PliegoCanvas,
   prefersReducedMotion,
   requestRender,
+  useT,
 } from 'pliego'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { EstratosBook } from './EstratosBook'
+import { en } from './locales/en'
+import { es } from './locales/es'
 import { DepthGauge } from './ui/DepthGauge'
 import { Ending } from './ui/Ending'
 import { HOME, TOUR_DURATION, tourPose } from './ui/tour'
 
+const dictionaries = { es, en }
+
 export function App() {
+  const t = useT()
   const [camera, setCamera] = useState(HOME)
   const frame = useRef(0)
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
@@ -24,34 +32,40 @@ export function App() {
     cancelAnimationFrame(frame.current)
     const start = performance.now()
     const step = (now: number) => {
-      const t = (now - start) / 1000 / TOUR_DURATION
-      setCamera(t >= 1 ? HOME : tourPose(t))
+      const progress = (now - start) / 1000 / TOUR_DURATION
+      setCamera(progress >= 1 ? HOME : tourPose(progress))
       requestRender(0.1)
-      if (t < 1) frame.current = requestAnimationFrame(step)
+      if (progress < 1) frame.current = requestAnimationFrame(step)
     }
     frame.current = requestAnimationFrame(step)
   }, [])
 
   return (
     <main className="app">
+      <Languages dictionaries={dictionaries} fallback="es" />
       <header className="title">
-        <h1>Estratos</h1>
+        <h1>{t('title', '_')}</h1>
       </header>
       <PliegoCanvas
         className="canvas"
         // Algo más de frente que un libro normal, para ver el corte de capas.
         cameraPosition={camera.position}
         target={camera.target}
-        aria-label="Libro Estratos"
+        aria-label={t('canvas', '_')}
       >
         <EstratosBook />
       </PliegoCanvas>
       <DepthGauge className="gauge" />
       <Ending className="ending" onClimb={climb} />
-      <BookArrows className="arrows" />
+      <BookArrows
+        className="arrows"
+        labels={{ prev: t('prev', '_'), next: t('next', '_') }}
+        navLabel={t('nav', '_')}
+      />
       <PageText className="page-text" />
-      <MovableControls className="movables" label="Piezas que se mueven" />
-      <LoadingScreen className="loading" label="Cargando" />
+      <MovableControls className="movables" label={t('movables', '_')} />
+      <LanguageSwitcher className="languages" />
+      <LoadingScreen className="loading" label={t('loading', '_')} />
     </main>
   )
 }

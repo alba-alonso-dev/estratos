@@ -1,4 +1,4 @@
-import { FloatingLayer, PrintedLayer, PullTab } from 'pliego'
+import { FloatingLayer, PrintedLayer, PullTab, useT } from 'pliego'
 import { CambioDeColor } from '../fx/CambioDeColor'
 import { Particles } from '../fx/Particles'
 import costa from '../printed/costa-arcaica.svg?url'
@@ -15,6 +15,7 @@ const BANDS = [0.32, 0.42, 0.52, 0.62, 0.72]
  * clima del planeta.
  */
 export function Arcaico() {
+  const t = useT()
   return (
     <>
       <PrintedLayer src={mar} side="left" />
@@ -27,7 +28,7 @@ export function Arcaico() {
       <FloatingLayer distance={0.12} height={0.04} at={-0.25} width={0.26} color="#6a7a5a">
         <FloatingLayer distance={0.07} height={0.04} width={0.18} color="#86956c" />
       </FloatingLayer>
-      <PullTab side="right" at={-0.62} label="Llenar el aire de oxígeno">
+      <PullTab side="right" at={-0.62} label={t('tab', 'arcaico')}>
         {/* El mar verdoso, cargado de hierro, se oxida. */}
         <CambioDeColor x={0.52} at={0} width={1.2} depth={0.5} from="#5d7d6a" to="#b5654a" />
         {BANDS.map((x, i) => (
