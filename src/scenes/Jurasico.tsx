@@ -1,22 +1,20 @@
 import {
   HandDrawn,
   Linked,
-  Paper,
   ParallelFold,
   PopUp,
   PrintedLayer,
   PullTab,
+  Sway,
   tentFold,
   useT,
   Valley,
 } from 'pliego'
-import cielo from '../printed/cielo-jurasico.svg?url'
-import suelo from '../printed/suelo-rojo.svg?url'
-import continenteA from '../shapes/continente-a.svg?raw'
-import continenteB from '../shapes/continente-b.svg?raw'
-import continenteC from '../shapes/continente-c.svg?raw'
-import helecho from '../shapes/helecho.svg?raw'
-import sauropodo from '../shapes/sauropodo.svg?raw'
+import { sauropodo } from '../art/cretacico'
+import { Follaje } from '../art/Follaje'
+import { areniscasJurasico, cieloJurasico, continentes } from '../art/jurasico'
+import { Recorte } from '../art/Recorte'
+import { helecho } from '../art/selvas'
 import huellas from '../strokes/huellas.svg?raw'
 
 /** Tumbado sobre el papel y de cara al lector, con la bisagra arriba. */
@@ -24,29 +22,49 @@ const flat = [-Math.PI / 2, 0, Math.PI / 2] as const
 /** Dónde está Pangea en la página de abajo, antes de abrirse. */
 const PANGEA = { x: 0.55, at: -0.3 }
 
+/** Cada trozo de Pangea: desde dónde sale, hasta dónde se aleja, su tamaño y su verde. */
+const TROZOS = [
+  { from: [-0.03, 0.04], to: [-0.11, 0.15], width: 0.13, tierra: '#6f8a3c' },
+  { from: [0.05, 0], to: [0.13, 0.08], width: 0.1, tierra: '#7d9444' },
+  { from: [0, -0.06], to: [0.02, -0.17], width: 0.11, tierra: '#5f7a34' },
+] as const
+
 /**
- * Triásico–Jurásico, de hace 252 a 143 millones de años. Bosque de
- * helechos en capas (una tienda pequeña en el valle de la grande), un
- * saurópodo y huellas que se dibujan solas. La lengüeta separa los
- * continentes de Pangea: nada es fijo.
+ * Triásico–Jurásico, de hace 252 a 143 millones de años. Areniscas rojas
+ * de dunas antiguas, un bosque de helechos en capas (una tienda pequeña en
+ * el valle de la grande), un saurópodo y huellas que se dibujan solas. La
+ * lengüeta separa los trozos de Pangea: nada es fijo.
  */
 export function Jurasico() {
   const t = useT()
   return (
     <>
-      <PrintedLayer src={cielo} side="left" />
-      <PrintedLayer src={suelo} side="right" />
-      <PopUp x={-0.22} at={0.1}>
-        <Paper src={sauropodo} width={0.6} color="#7a6a4a" />
+      <PrintedLayer src={cieloJurasico} side="left" parallax={0.01} />
+      <PrintedLayer src={areniscasJurasico} side="right" parallax={0.01} />
+      <PopUp x={-0.22} at={-0.1}>
+        <Recorte
+          width={0.62}
+          laminas={[
+            { src: sauropodo.cuerpo, color: '#6a5a3a' },
+            { src: sauropodo.vientre, color: '#a8946a' },
+          ]}
+        />
       </PopUp>
-      <ParallelFold {...tentFold(0.12, 0.2)} at={0.3} width={0.5} color="#4f7a34">
+      <ParallelFold {...tentFold(0.12, 0.2)} at={0.3} width={0.5} color="#3f6a2c">
+        <Follaje width={0.5} height={0.24} fondo="#3f6a2c" hojas="#7aa04a" />
         <Valley side="right">
-          <ParallelFold {...tentFold(0.05, 0.09)} width={0.3} color="#7aa04a" />
+          <ParallelFold {...tentFold(0.05, 0.09)} width={0.3} color="#5f8a3c">
+            <Follaje width={0.3} height={0.12} fondo="#5f8a3c" hojas="#9ab85a" />
+          </ParallelFold>
         </Valley>
       </ParallelFold>
-      <PopUp x={0.18} at={-0.15} angle={85}>
-        <Paper src={helecho} height={0.2} color="#3f6a2c" />
-      </PopUp>
+      {[-0.5, -0.32].map((at, i) => (
+        <PopUp key={at} x={0.16 + i * 0.04} at={at} angle={85}>
+          <Sway amplitude={2} period={4 + i}>
+            <Recorte height={0.2 - i * 0.04} laminas={[{ src: helecho, color: '#3f6a2c' }]} />
+          </Sway>
+        </PopUp>
+      ))}
       {/* Tinta clara sobre el suelo rojo, para que se vea. */}
       <HandDrawn
         src={huellas}
@@ -59,45 +77,24 @@ export function Jurasico() {
         reveal
       />
       <PullTab side="right" at={-0.62} label={t('tab', 'jurasico')}>
-        <Linked
-          from={[PANGEA.x - 0.03, 0.001, PANGEA.at + 0.04]}
-          to={[PANGEA.x - 0.1, 0.001, PANGEA.at + 0.14]}
-        >
-          <Paper
-            src={continenteA}
-            width={0.12}
-            anchor="center"
-            depth={0.002}
-            rotation={flat}
-            color="#6f8a3c"
-          />
-        </Linked>
-        <Linked
-          from={[PANGEA.x + 0.05, 0.001, PANGEA.at]}
-          to={[PANGEA.x + 0.12, 0.001, PANGEA.at + 0.08]}
-        >
-          <Paper
-            src={continenteB}
-            width={0.09}
-            anchor="center"
-            depth={0.002}
-            rotation={flat}
-            color="#7d9444"
-          />
-        </Linked>
-        <Linked
-          from={[PANGEA.x, 0.001, PANGEA.at - 0.06]}
-          to={[PANGEA.x + 0.02, 0.001, PANGEA.at - 0.16]}
-        >
-          <Paper
-            src={continenteC}
-            width={0.1}
-            anchor="center"
-            depth={0.002}
-            rotation={flat}
-            color="#5f7a34"
-          />
-        </Linked>
+        {TROZOS.map((trozo, i) => (
+          <Linked
+            key={i}
+            from={[PANGEA.x + trozo.from[0], 0.001, PANGEA.at + trozo.from[1]]}
+            to={[PANGEA.x + trozo.to[0], 0.001, PANGEA.at + trozo.to[1]]}
+          >
+            <Recorte
+              rotation={flat}
+              position={[0, 0, 0]}
+              width={trozo.width}
+              depth={0.0015}
+              laminas={[
+                { src: continentes[i]!.costa, color: '#d9c48a' },
+                { src: continentes[i]!.tierra, color: trozo.tierra },
+              ]}
+            />
+          </Linked>
+        ))}
       </PullTab>
     </>
   )
