@@ -1,4 +1,4 @@
-import { BookArrows, LoadingScreen, PageText, PliegoCanvas } from 'pliego'
+import { BookArrows, LoadingScreen, MovableControls, PageText, PliegoCanvas } from 'pliego'
 import { EstratosBook } from './EstratosBook'
 import { DepthGauge } from './ui/DepthGauge'
 
@@ -19,6 +19,7 @@ export function App() {
       <DepthGauge className="gauge" />
       <BookArrows className="arrows" />
       <PageText className="page-text" />
+      <MovableControls className="movables" label="Piezas que se mueven" />
       <LoadingScreen className="loading" label="Cargando" />
     </main>
   )

@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { Book, Spread } from 'pliego'
 import { leafThickness, STRATA } from './data/strata'
+import { Antropoceno } from './scenes/Antropoceno'
 import { Superficie } from './scenes/Superficie'
 import { Testigo } from './scenes/Testigo'
 
 /** La escena de cada capa (las que aún no tienen, solo su papel). */
 const scenes: Partial<Record<string, ReactNode>> = {
   superficie: <Superficie />,
+  antropoceno: <Antropoceno />,
 }
 
 /**
