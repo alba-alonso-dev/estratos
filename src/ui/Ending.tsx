@@ -3,12 +3,11 @@ import { useBook } from 'pliego'
 /**
  * Contratapa (versión sencilla): al llegar al origen de la Tierra aparece el
  * mensaje final y un botón para volver a subir. El libro se cierra hoja a
- * hoja y se queda con el canto a la vista. El recorrido de cámara por el
- * canto llegará con los efectos.
+ * hoja mientras la cámara sube por el canto (`onClimb`).
  *
  * Los tres gestos están pendientes de decidir; de momento, como preguntas.
  */
-export function Ending({ className }: { className?: string }) {
+export function Ending({ className, onClimb }: { className?: string; onClimb?: () => void }) {
   const { current, count, goTo } = useBook()
   if (count === 0 || current !== count) return null
   return (
@@ -23,7 +22,13 @@ export function Ending({ className }: { className?: string }) {
         <li>¿A quién votas?</li>
         <li>¿Con quién te juntas para cambiar algo?</li>
       </ul>
-      <button type="button" onClick={() => goTo(0)}>
+      <button
+        type="button"
+        onClick={() => {
+          goTo(0)
+          onClimb?.()
+        }}
+      >
         ↑ Subir a la superficie
       </button>
     </section>
