@@ -1,4 +1,5 @@
 import { FloatingLayer, OnPage, Paper, PopUp, PrintedLayer, Sway } from 'pliego'
+import { Causticas } from '../fx/Causticas'
 import fondo from '../printed/fondo-marino.svg?url'
 import orilla from '../printed/orilla.svg?url'
 import arbol from '../shapes/archaeopteris.svg?raw'
@@ -24,6 +25,8 @@ export function Devonico() {
       <PopUp x={-0.24} at={0.05}>
         <Paper src={arbol} height={0.3} color="#4f7a3c" />
       </PopUp>
+      {/* La luz del agua sobre el fondo, bajo la superficie. */}
+      <Causticas x={0.5} at={0} width={1.35} depth={0.75} />
       {/* La superficie del agua: una lámina azul que flota sobre el fondo. */}
       <FloatingLayer distance={0.14} height={0.06} width={1.3} color="#7fb3c0" />
       <OnPage side="right" lift={0.005}>

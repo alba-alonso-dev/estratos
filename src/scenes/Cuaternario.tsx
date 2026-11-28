@@ -1,4 +1,5 @@
 import { Flap, OnPage, Paper, PopUp, PrintedLayer, VFold } from 'pliego'
+import { Particles } from '../fx/Particles'
 import cielo from '../printed/cielo-hielo.svg?url'
 import tundra from '../printed/tundra.svg?url'
 import cueva from '../shapes/cueva.svg?raw'
@@ -57,6 +58,17 @@ export function Cuaternario() {
           color="#3b3530"
         />
       </Flap>
+      {/* Nieve cayendo. */}
+      <Particles
+        motion="fall"
+        count={140}
+        x={[-0.85, 0.85]}
+        y={[0.02, 0.65]}
+        z={[-0.7, 0.7]}
+        speed={0.06}
+        size={0.026}
+        color="#ffffff"
+      />
     </>
   )
 }

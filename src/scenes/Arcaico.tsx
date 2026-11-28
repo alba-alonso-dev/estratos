@@ -1,5 +1,6 @@
 import { FloatingLayer, PrintedLayer, PullTab } from 'pliego'
 import { CambioDeColor } from '../fx/CambioDeColor'
+import { Particles } from '../fx/Particles'
 import costa from '../printed/costa-arcaica.svg?url'
 import mar from '../printed/mar-arcaico.svg?url'
 
@@ -42,6 +43,19 @@ export function Arcaico() {
           />
         ))}
       </PullTab>
+      {/* Burbujas de oxígeno subiendo desde los estromatolitos. */}
+      <Particles
+        motion="rise"
+        count={50}
+        x={[0.3, 0.75]}
+        y={[0.005, 0.22]}
+        z={[-0.6, 0.6]}
+        speed={0.05}
+        size={0.03}
+        color="#e8f4f0"
+        opacity={0.75}
+        seed={5}
+      />
     </>
   )
 }

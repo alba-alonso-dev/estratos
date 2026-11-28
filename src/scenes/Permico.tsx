@@ -1,5 +1,6 @@
 import { OnPage, Paper, PrintedLayer, PullTab, VFold } from 'pliego'
 import { CambioDeColor } from '../fx/CambioDeColor'
+import { Particles } from '../fx/Particles'
 import cielo from '../printed/cielo-ceniza.svg?url'
 import costa from '../printed/costa.svg?url'
 import concha from '../shapes/concha.svg?raw'
@@ -47,6 +48,18 @@ export function Permico() {
           </group>
         ))}
       </OnPage>
+      {/* Ceniza de los volcanes. */}
+      <Particles
+        motion="fall"
+        count={110}
+        x={[-0.85, 0.85]}
+        y={[0.02, 0.6]}
+        z={[-0.7, 0.7]}
+        speed={0.035}
+        size={0.024}
+        color={['#6b6661', '#4a4541', '#8a8580']}
+        seed={3}
+      />
     </>
   )
 }
