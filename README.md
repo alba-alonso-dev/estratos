@@ -39,7 +39,7 @@ Al final, «Subir a la superficie» cierra el libro mientras la cámara sube por
 
 Las fechas siguen la carta cronoestratigráfica internacional (ICS 2024/12). Las fuentes de cada dato están en [FUENTES.md](FUENTES.md). Los textos están en `src/locales/` (español e inglés).
 
-Las ilustraciones son, de momento, formas provisionales.
+Las ilustraciones se generan desde código, en `src/art/`: fondos SVG con grano y tramas, y recortes de cartulina en varias láminas. Se pueden cambiar por dibujos hechos a mano sin tocar los mecanismos.
 
 ## Desarrollo
 

@@ -2,6 +2,26 @@
 
 Los cambios importantes de Estratos. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones, [versionado semántico](https://semver.org/lang/es/).
 
+## [1.1.0] - 2026-11-28
+
+Pulido visual: que el libro destaque.
+
+### Cambiado
+
+- Escena oscura, como una excavación de noche, con el libro como única luz; la cámara se acerca para que llene la pantalla.
+- Tipografía Fraunces e IBM Plex Sans (servidas desde el repo) e interfaz oscura, fina y translúcida.
+- Las doce capas, con ilustraciones a sangre (grano de papel, tramas de puntos, degradados y el corte de su roca) y piezas recortadas en dos o tres láminas.
+- Los mecanismos llevan su ilustración: follaje, edificios, crestas de hielo, volcanes con lava, arrecifes; los mares, recortados y con olas.
+- Tapa oscura con el título rotulado en dorado. La primera capa se llama Superficie.
+
+### Añadido
+
+- El nombre de cada capa, rotulado e impreso en la página, en el idioma activo.
+
+### Comprobado
+
+- En un móvil real.
+
 ## [1.0.0] - 2026-11-28
 
 Primera versión publicada, con formas provisionales.
