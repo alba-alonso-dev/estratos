@@ -62,7 +62,7 @@ export const en: Dictionary = {
   permico: {
     name: 'Permian',
     title: 'The Great Dying',
-    text: '252 million years ago the volcanoes of Siberia poured out CO₂ for thousands of years. The planet warmed, the sea turned acidic and nearly nine in ten marine species disappeared. Life took millions of years to recover.',
+    text: '252 million years ago the volcanoes of Siberia poured out CO₂ for thousands of years. The planet warmed, the sea turned acidic and about eight in ten marine species disappeared. Life took millions of years to recover.',
     tab: 'Let time pass: thousands of years of volcanoes',
   },
   carbonifero: {
@@ -74,7 +74,7 @@ export const en: Dictionary = {
   devonico: {
     name: 'Ordovician–Devonian',
     title: 'Sharks before trees',
-    text: 'Plants came out of the water about 470 million years ago. The first trees appeared about 385 million years ago, and by then sharks had already been swimming for some 60 million years.',
+    text: 'Plants came out of the water about 470 million years ago. The first trees appeared about 385 million years ago, and by then the first relatives of sharks had already been swimming for tens of millions of years.',
   },
   cambrico: {
     name: 'Cambrian',

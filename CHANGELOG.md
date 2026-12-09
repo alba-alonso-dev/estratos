@@ -2,6 +2,13 @@
 
 Los cambios importantes de Estratos. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones, [versionado semántico](https://semver.org/lang/es/).
 
+## [1.1.1] - 2026-12-09
+
+### Corregido
+
+- Datos revisados con las fuentes originales: la Gran Mortandad acabó con unas ocho de cada diez especies marinas (no casi nueve), y los primeros parientes de los tiburones son decenas de millones de años anteriores a los árboles (sin una cifra exacta).
+- FUENTES.md, con las citas completas y comprobadas y los límites de la carta ICS 2026/06.
+
 ## [1.1.0] - 2026-11-28
 
 Pulido visual: que el libro destaque.

@@ -66,7 +66,7 @@ export const es: Dictionary = {
   permico: {
     name: 'Pérmico',
     title: 'La Gran Mortandad',
-    text: 'Hace 252 millones de años los volcanes de Siberia echaron CO₂ durante miles de años. El planeta se calentó, el mar se volvió ácido y desaparecieron casi nueve de cada diez especies marinas. La vida tardó millones de años en recuperarse.',
+    text: 'Hace 252 millones de años los volcanes de Siberia echaron CO₂ durante miles de años. El planeta se calentó, el mar se volvió ácido y desaparecieron unas ocho de cada diez especies marinas. La vida tardó millones de años en recuperarse.',
     tab: 'Pasar el tiempo: miles de años de volcanes',
   },
   carbonifero: {
@@ -78,7 +78,7 @@ export const es: Dictionary = {
   devonico: {
     name: 'Ordovícico–Devónico',
     title: 'Tiburones antes que árboles',
-    text: 'Las plantas salieron del agua hace unos 470 millones de años. Los primeros árboles aparecieron hace unos 385 millones, y para entonces los tiburones ya llevaban unos 60 millones de años nadando.',
+    text: 'Las plantas salieron del agua hace unos 470 millones de años. Los primeros árboles aparecieron hace unos 385 millones, y para entonces los primeros parientes de los tiburones ya llevaban decenas de millones de años nadando.',
   },
   cambrico: {
     name: 'Cámbrico',
